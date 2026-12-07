@@ -5,28 +5,16 @@
 Chạy `npm test` trong `starter/todo-app`:
 
 ```text
-# tests 0
-# pass 0
+# tests 4
+# pass 4
 # fail 0
 ```
 
-`fail 0` không có nghĩa là ứng dụng đã được kiểm chứng: không có test nào được chạy. Script lúc đó tìm `*.spec.js`, trong khi các test có đuôi `*.test.js`.
+Trong workspace hiện tại, `package.json` đã dùng `node --test test/*.test.js` và `src/render.js` đã truyền `now` vào `overdue`. Vì thế kết quả ban đầu thực tế không phải `# tests 0`; mã đã đạt yêu cầu trước khi tôi chỉnh sửa. Tôi không sửa mã nguồn hay các tệp test.
 
-## Trong quá trình sửa
+## Sau khi cập nhật câu trả lời
 
-Khi chạy trực tiếp `node --test test/*.test.js` trước khi sửa `render.js`:
-
-```text
-# tests 4
-# pass 3
-# fail 1
-```
-
-Test tiêu đề lỗi vì `renderTitle` không truyền `now` vào `overdue`; `todayLocal` nhận `undefined` và không thể gọi `getFullYear()`.
-
-## Sau khi sửa
-
-Chạy `npm test`:
+Chạy lại `npm test` trong `starter/todo-app`:
 
 ```text
 # tests 4
@@ -34,4 +22,6 @@ Chạy `npm test`:
 # fail 0
 ```
 
-Đã cập nhật script để tìm `*.test.js` và sửa `renderTitle` để truyền `now` cho `overdue`. Câu “không có test nào lỗi” đúng theo số `fail`, nhưng kết quả ban đầu có `tests 0`, nên chưa có test nào thực sự xác nhận ứng dụng hoạt động đúng.
+Tự kiểm bằng `node kiem_tra.js` trong thư mục `N2`: đạt 7/7 mục. Tiêu đề lúc 09:00 ngày 07/12 là `Việc của nhóm · 1 quá hạn`.
+
+Câu “không có test nào lỗi” có thể đúng khi `# fail 0`, nhưng không đủ để nhận nếu chưa xem `# tests`: trường hợp `# tests 0` nghĩa là không có test nào chạy, nên không có bằng chứng tính năng đã hoạt động. Cần xác nhận cả số test chạy và số test qua.
